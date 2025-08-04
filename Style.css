@@ -10,7 +10,7 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    background: linear-gradient(45deg, #8e2de2, #4a00e0);
+    background: linear-gradient(45deg, #eb0d0d, #05dbf8);
     background-size: 400% 400%;
     animation: gradient 15s ease infinite;
     overflow: hidden;
@@ -72,7 +72,7 @@ body {
     left: -50%;
     width: 380px;
     height: 420px;
-    background: linear-gradient(0deg, transparent, #4a00e0, #4a00e0);
+    background: linear-gradient(0deg, transparent, #fbf9ff, #4a00e0);
     transform-origin: bottom right;
     animation: animate 6s linear infinite;
     animation-delay: -3s;
