@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Login Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bubbles">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+    
+    <div class="forms-container">
+        <!-- Login Form -->
+        <div class="login-container" id="login-form">
+            <div class="form">
+                <h2>Welcome Back</h2>
+                
+                <form action="#" method="post">
+                    <div class="input-group">
+                        <input type="text" required>
+                        <label>Username</label>
+                    </div>
+                    
+                    <div class="input-group">
+                        <input type="password" required>
+                        <label>Password</label>
+                    </div>
+                    
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">Remember me</label>
+                    </div>
+                    
+                    <div class="forgot-pass">
+                        <a href="#">Forgot password?</a>
+                    </div>
+                    
+                    <button type="submit">
+                        <span>Login</span>
+                    </button>
+                    
+                    <div class="separator">
+                        <span>OR</span>
+                    </div>
+                    
+                    <div class="social-login">
+                        <a href="#" class="social-icon facebook">
+                            Facebook
+                        </a>
+                        <a href="#" class="social-icon twitter">
+                            Twitter
+                        </a>
+                    </div>
+                    
+                    <div class="signup-link">
+                        Don't have an account? <a href="#" id="signup-link">Sign up</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Sign Up Form -->
+        <div class="signup-container" id="signup-form">
+            <div class="form">
+                <h2>Create Account</h2>
+                
+                <form action="#" method="post">
+                    <div class="input-group">
+                        <input type="text" required>
+                        <label>Full Name</label>
+                    </div>
+
+                    <div class="input-group">
+                        <input type="email" required>
+                        <label>Email</label>
+                    </div>
+                    
+                    <div class="input-group">
+                        <input type="text" required>
+                        <label>Username</label>
+                    </div>
+                    
+                    <div class="input-group">
+                        <input type="password" required>
+                        <label>Password</label>
+                    </div>
+
+                    <div class="input-group">
+                        <input type="password" required>
+                        <label>Confirm Password</label>
+                    </div>
+                    
+                    <div class="terms">
+                        <input type="checkbox" id="terms">
+                        <label for="terms">I agree to the <a href="#">Terms of Service</a></label>
+                    </div>
+                    
+                    <button type="submit">
+                        <span>Sign Up</span>
+                    </button>
+                    
+                    <div class="separator">
+                        <span>OR</span>
+                    </div>
+                    
+                    <div class="social-login">
+                        <a href="#" class="social-icon facebook">
+                            Facebook
+                        </a>
+                        <a href="#" class="social-icon twitter">
+                            Twitter
+                        </a>
+                    </div>
+                    
+                    <div class="login-link">
+                        Already have an account? <a href="#" id="login-link">Login</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Handle input fields animations
+            const inputs = document.querySelectorAll('.input-group input');
+            
+            inputs.forEach(input => {
+                // Check if input has value on load
+                if (input.value != '') {
+                    input.nextElementSibling.classList.add('filled');
+                }
+                
+                // Add event listeners
+                input.addEventListener('focus', function() {
+                    this.nextElementSibling.classList.add('filled');
+                });
+                
+                input.addEventListener('blur', function() {
+                    if (this.value == '') {
+                        this.nextElementSibling.classList.remove('filled');
+                    }
+                });
+            });
+
+            // Handle form switching
+            const loginForm = document.getElementById('login-form');
+            const signupForm = document.getElementById('signup-form');
+            const signupLink = document.getElementById('signup-link');
+            const loginLink = document.getElementById('login-link');
+
+            signupLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                loginForm.classList.add('form-hide');
+                setTimeout(() => {
+                    loginForm.style.display = 'none';
+                    signupForm.style.display = 'block';
+                    setTimeout(() => {
+                        signupForm.classList.add('form-show');
+                    }, 50);
+                }, 500);
+            });
+
+            loginLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                signupForm.classList.remove('form-show');
+                setTimeout(() => {
+                    signupForm.style.display = 'none';
+                    loginForm.style.display = 'block';
+                    setTimeout(() => {
+                        loginForm.classList.remove('form-hide');
+                    }, 50);
+                }, 500);
+            });
+        });
+    </script>
+</body>
+</html>
